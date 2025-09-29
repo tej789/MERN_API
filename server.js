@@ -6,6 +6,7 @@ import blogRouter from './routes/blog.js';
 import {config} from 'dotenv';
 import cors from 'cors';
 
+
 const app = express();
 
 app.use(express.json());
