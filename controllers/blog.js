@@ -68,3 +68,39 @@ export const deleteBlog = async (req, res) => {
         message: "Blog deleted successfully"
     });
 };
+
+export const getAllBlogs = async (req, res) => {
+ 
+    const blogs = await Blog.find();
+
+    if (!blogs) {
+        return res.status(404).json({
+            success: false,
+            message: "There is no blog"
+        });
+    }
+
+    res.json({
+        success: true,
+        message: "All blogs",
+        blogs
+    });
+}
+
+export const getBlogById = async (req, res) => {
+    const Id = req.params.id;
+    const blog = await Blog.findById(Id);
+
+    if (!blog) {
+        return res.status(404).json({
+            success: false,
+            message: "Blog not found"
+        });
+    }
+
+    res.json({
+        success: true,
+        message: "Your Blog",
+        blog
+    });
+}

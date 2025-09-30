@@ -60,4 +60,21 @@ res.status(200).json({
     user:req.user,
 })
 }
+
+export const getUserById = async (req, res) => {
+   const Id = req.params.id;
+       const user = await User.findById(Id);
    
+       if (!user) {
+           return res.status(404).json({
+               success: false,
+               message: "User not found"
+           });
+       }
+   
+       res.json({
+           success: true,
+           message: "This is user",
+           user
+       });
+}
